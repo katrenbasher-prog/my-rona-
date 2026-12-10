@@ -1,18 +1,13 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>عالم أندرو ورونا ❤️</title>
-
 <style>
-
 * {
     box-sizing: border-box;
 }
-
 body {
     margin: 0;
     font-family: Tahoma, Arial, sans-serif;
@@ -21,9 +16,7 @@ body {
     text-align: center;
     min-height: 100vh;
 }
-
 /* شاشة الدخول */
-
 .login {
     min-height: 100vh;
     display: flex;
@@ -31,7 +24,6 @@ body {
     align-items: center;
     padding: 20px;
 }
-
 .box {
     background: rgba(255,255,255,0.08);
     padding: 35px 25px;
@@ -40,11 +32,9 @@ body {
     max-width: 400px;
     box-shadow: 0 0 30px #ff337755;
 }
-
 h1 {
     color: #ff8ab8;
 }
-
 input {
     width: 100%;
     padding: 15px;
@@ -54,7 +44,6 @@ input {
     text-align: center;
     font-size: 18px;
 }
-
 button {
     background: #ff3377;
     color: white;
@@ -64,18 +53,14 @@ button {
     font-size: 17px;
     cursor: pointer;
 }
-
 button:hover {
     background: #ff6699;
 }
-
 #mainPage {
     display: none;
     padding: 25px 15px;
 }
-
 /* رسالة الحب */
-
 .message {
     max-width: 700px;
     margin: 25px auto;
@@ -84,40 +69,31 @@ button:hover {
     border-radius: 20px;
     line-height: 2;
 }
-
 /* عداد الأيام */
-
 .counter {
     font-size: 23px;
     color: #ff9bc2;
     margin: 30px;
 }
-
 /* القلوب */
-
 .heart {
     font-size: 35px;
     animation: pulse 1.5s infinite;
 }
-
 @keyframes pulse {
     0%, 100% {
         transform: scale(1);
     }
-
     50% {
         transform: scale(1.2);
     }
 }
-
 /* كتاب الذكريات */
-
 .memory-book {
     margin: 50px auto;
     text-align: center;
     perspective: 2000px;
 }
-
 .book {
     position: relative;
     width: 320px;
@@ -129,48 +105,34 @@ button:hover {
     border-radius: 10px;
     box-shadow: 0 15px 40px rgba(255, 0, 100, 0.3);
 }
-
 /* صفحات الكتاب */
-
 .book-page {
     position: absolute;
     top: 0;
     left: 0;
-
     width: 100%;
     height: 100%;
-
     background: #fff0f5;
     border: 3px solid #ffb6c1;
     border-radius: 10px;
-
     overflow: hidden;
-
     transform-origin: left center;
     transform-style: preserve-3d;
-
     transition: transform 0.9s ease-in-out;
-
     backface-visibility: hidden;
 }
-
 /* الصور */
-
 .book-page img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
 }
-
 /* حركة تقليب الصفحات */
-
 .book-page.flipped {
     transform: rotateY(-180deg);
 }
-
 /* أزرار تقليب الكتاب */
-
 .book-buttons {
     display: flex;
     justify-content: center;
@@ -178,7 +140,6 @@ button:hover {
     flex-wrap: wrap;
     margin: 25px auto;
 }
-
 .book-buttons button {
     background: linear-gradient(45deg, #ff3377, #ff77aa);
     color: white;
@@ -186,14 +147,11 @@ button:hover {
     border-radius: 30px;
     box-shadow: 0 5px 15px #ff337755;
 }
-
 .book-buttons button:disabled {
     opacity: 0.4;
     cursor: not-allowed;
 }
-
 /* الأغنية */
-
 .music-section {
     margin: 45px auto;
     padding: 25px;
@@ -201,18 +159,14 @@ button:hover {
     border-radius: 20px;
     max-width: 500px;
 }
-
 .music-section button {
     background: linear-gradient(45deg, #ff3377, #ff77aa);
 }
-
 /* النهاية */
-
 footer {
     padding: 30px;
     color: #ff9bc2;
 }
-
 /* ضبط الصورتين معًا */
 .book-page img[src="photo_2026-12-09_14-57-26.jpg"],
 .book-page img[src="photo_2026-12-09_14-57-26 (2).jpg"] {
@@ -225,12 +179,10 @@ footer {
     transition: transform 1s ease, opacity 1s ease;
     transform-origin: left center;
 }
-
 .book.closed {
     transform: rotateY(-80deg) scale(0.8);
     opacity: 0;
 }
-
 /* رسالة النهاية */
 .final-message {
     display: none;
@@ -242,356 +194,286 @@ footer {
     border-radius: 25px;
     box-shadow: 0 0 35px #ff337766;
 }
-
 .final-message.show {
     display: block;
     animation: finalAppear 1.2s ease forwards;
 }
-
 @keyframes finalAppear {
     from {
         opacity: 0;
         transform: translateY(30px) scale(0.9);
     }
-
     to {
         opacity: 1;
         transform: translateY(0) scale(1);
     }
 }</style>
 </head>
-
 <body>
-
 <!-- شاشة كلمة السر -->
-
 <div class="login" id="loginPage">
-
     <div class="box">
-
         <div class="heart">❤️</div>
-
         <h1>عالمنا إحنا</h1>
-
         <p>في عالم صغير محدش يعرفه غيرنا</p>
-
         <p>اكتبي كلمة السر عشان تدخلي ❤️</p>
-
         <input
             type="password"
             id="password"
             placeholder="كلمة السر"
         >
-
         <button onclick="login()">
             دخول عالمنا ❤️
         </button>
-
         <p id="error" style="color:#ff8ab8;"></p>
-
     </div>
-
 </div>
-
-
 <!-- الصفحة الرئيسية -->
-
 <div id="mainPage">
-
     <h1>❤️ أهلاً بيكي في عالمنا ❤️</h1>
-
     <h2>إنتِ أجمل حاجة حصلتلي يا رونا</h2>
-
-
     <!-- عداد الأيام -->
-
     <div class="counter" id="counter">
         بقالنا 123 يوم في حكايتنا ❤️
     </div>
-
-
     <!-- رسالة الحب -->
-
     <div class="message">
-
         <h2>حبيبتي رونا ❤️</h2>
-
         <p>
             من أول يوم عرفتك فيه وأنا عرفت إنك شخص مختلف.
             <br>
-
             وجودك في حياتي خلّى لكل حاجة معنى أجمل.
             <br>
-
             وكل ذكرى بينا هي حاجة نفسي أفضل أفتكرها طول عمري.
             <br>
-
             عملتلك المكان الصغير ده عشان يجمع أجمل لحظاتنا.
             <br>
-
             وكل ما تفتحيه افتكري إنك غالية عندي أوي ❤️
-
         </p>
-
     </div>
-
-
     <!-- كتاب الذكريات -->
-
     <div class="memory-book">
-
         <h2>📖 حكايتنا يا رونا ❤️</h2>
-
         <p>كل صفحة فيها ذكرى من ذكرياتنا</p>
-
         <div class="book" id="book">
-
             <div class="book-page">
                 <img src="photo6.jpg" alt="ذكرياتنا">
             </div>
-
             <div class="book-page">
                 <img src="photo1.jpg" alt="صورتنا">
             </div>
-
             <div class="book-page">
                 <img src="photo3.jpg" alt="صورتنا">
             </div>
-
             <div class="book-page">
                 <img src="photo5.jpg" alt="صورتنا">
             </div>
-
             <div class="book-page">
                 <img src="photo_2026-12-09_14-57-26.jpg" alt="أجمل لحظاتنا">
             </div>
-
             <div class="book-page">
                 <img src="photo_2026-12-09_14-57-26 (2).jpg" alt="أجمل لحظاتنا">
             </div>
-
         </div>
-
-
         <!-- أزرار تقليب الصفحات -->
-
         <div class="book-buttons">
-
             <button onclick="prevPage()" id="prevButton">
                 ❮ الصفحة السابقة
             </button>
-
             <button onclick="nextPage()" id="nextButton">
                 الصفحة التالية ❯
             </button>
-
         </div>
-
         <p>كل صورة في الكتاب حكاية حب ❤️</p>
         <div class="final-message" id="finalMessage">
-
     <div style="font-size:55px;">❤️</div>
-
     <h1>إنتِ كل حياتي يا رونا</h1>
-
     <h2>
         لو إنتِ مش حياتي،
         يبقى إيه لازمة حياتي؟
     </h2>
-
     <p style="font-size:22px; color:#ff9bc2;">
         من حبيبك أندرو ❤️
     </p>
-
     <button onclick="reopenBook()">
         📖 نفتح ذكرياتنا تاني
     </button>
-
 </div>
     </div>
-
-
     <!-- الأغنية -->
-
     <div class="music-section">
-
+        <!-- فويس رونا ❤️ -->
+<div class="music-section">
+    <h2>🎙️ رسالة صوتية من رونا ❤️</h2>
+    <p>صوتك من أجمل ذكرياتي ❤️</p>
+    <audio id="voice">
+        <source src="ronaa123.mp3" type="audio/mpeg">
+    </audio>
+    <button onclick="toggleVoice()" id="voiceButton">
+        🎙️ اسمعي صوتك يا رونا ❤️
+    </button>
+</div>
         <h2>أغنيتنا ❤️</h2>
-
         <p>بحبك - رامي صبري</p>
-
         <audio id="music" loop>
-
             <source src="song.mp3.m4a" type="audio/mp4">
-
         </audio>
-
         <button onclick="toggleMusic()" id="musicButton">
             🎵 تشغيل أغنيتنا
         </button>
-
     </div>
-
-
     <!-- نهاية الموقع -->
-
     <footer>
-
         معمول بحب ❤️
-
         <br>
-
         أندرو ورونا
-
         <br>
-
         حكاية حب ملهاش نهاية ❤️
-
     </footer>
-
 </div>
-
-
 <script>
+const voice = document.getElementById("voice");
+const music = document.getElementById("music");
+
+voice.addEventListener("play", function() {
+    music.pause();
+    document.getElementById("musicButton").innerText = "🎵 تشغيل أغنيتنا";
+});
+
+voice.addEventListener("ended", async function() {
+    document.getElementById("voiceButton").innerText = "🎙️ اسمعي صوتك يا رونا ❤️";
+
+    // بعد انتهاء الفويس، شغّل الأغنية تلقائيًا
+    try {
+        await music.play();
+        document.getElementById("musicButton").innerText = "⏸ إيقاف الأغنية";
+    } catch (error) {
+        document.getElementById("musicButton").innerText = "🎵 تشغيل أغنيتنا";
+    }
+});
 
 /* كلمة السر */
-
 const secretPassword = "882026";
 
-
 /* الدخول */
-
 function login() {
-
     let pass = document.getElementById("password").value;
 
     if (pass === secretPassword) {
-
         document.getElementById("loginPage").style.display = "none";
-
         document.getElementById("mainPage").style.display = "block";
 
-    } else {
+        music.play().then(() => {
+            document.getElementById("musicButton").innerText = "⏸ إيقاف الأغنية";
+        }).catch(() => {
+            document.getElementById("musicButton").innerText = "🎵 تشغيل أغنيتنا";
+        });
 
+    } else {
         document.getElementById("error").innerText =
         "كلمة السر غلط، جربي تاني ❤️";
-
     }
-
 }
 
-
 /* الأغنية */
+async function toggleVoice() {
+    const voice = document.getElementById("voice");
+    const button = document.getElementById("voiceButton");
 
-async function toggleMusic() {
-
-    const music = document.getElementById("music");
-
-    const button = document.getElementById("musicButton");
-
-    if (music.paused) {
-
+    if (voice.paused) {
         try {
-
-            await music.play();
-
-            button.innerText = "⏸ إيقاف الأغنية";
-
+            await voice.play();
+            button.innerText = "⏸ إيقاف رسالة رونا";
         } catch (error) {
-
-            button.innerText = "اضغطي لتشغيل الأغنية 🎵";
-
+            button.innerText = "🎙️ اضغطي لتشغيل رسالة رونا";
         }
 
     } else {
+        voice.pause();
+        button.innerText = "🎙️ اسمعي صوتك يا رونا ❤️";
 
-        music.pause();
-
-        button.innerText = "🎵 تشغيل أغنيتنا";
-
+        // لو الفويس اتوقف يدويًا، رجّع الأغنية تشتغل تلقائيًا
+        try {
+            await music.play();
+            document.getElementById("musicButton").innerText = "⏸ إيقاف الأغنية";
+        } catch (error) {
+            document.getElementById("musicButton").innerText = "🎵 تشغيل أغنيتنا";
+        }
     }
-
 }
 
+async function toggleMusic() {
+    const music = document.getElementById("music");
+    const voice = document.getElementById("voice");
+    const button = document.getElementById("musicButton");
 
-/* كتاب الذكريات */
+    if (music.paused) {
+        if (!voice.paused) {
+            voice.pause();
+            document.getElementById("voiceButton").innerText = "🎙️ اسمعي صوتك يا رونا ❤️";
+        }
 
-const pages = document.querySelectorAll(".book-page");
-
-let currentPage = 0;
-
-
-/* ترتيب الصفحات */
-
-pages.forEach((page, index) => {
-
-    page.style.zIndex = pages.length - index;
-
-});
-
-
-/* تقليب الصفحة التالية */
-
-// الصفحة التالية
-function nextPage() {
-
-    if (currentPage < pages.length - 1) {
-
-        pages[currentPage].classList.add("flipped");
-
-        pages[currentPage].style.zIndex = currentPage + 1;
-
-        currentPage++;
+        try {
+            await music.play();
+            button.innerText = "⏸ إيقاف الأغنية";
+        } catch (error) {
+            button.innerText = "اضغطي لتشغيل الأغنية 🎵";
+        }
 
     } else {
+        music.pause();
+        button.innerText = "🎵 تشغيل أغنيتنا";
+    }
+}
 
+/* كتاب الذكريات */
+const pages = document.querySelectorAll(".book-page");
+let currentPage = 0;
+
+/* ترتيب الصفحات */
+pages.forEach((page, index) => {
+    page.style.zIndex = pages.length - index;
+});
+
+/* تقليب الصفحة التالية */
+// الصفحة التالية
+function nextPage() {
+    if (currentPage < pages.length - 1) {
+        pages[currentPage].classList.add("flipped");
+        pages[currentPage].style.zIndex = currentPage + 1;
+        currentPage++;
+    } else {
         closeBook();
-
     }
 
     updateButtons();
-
 }
-
 
 // الصفحة السابقة
 function prevPage() {
-
     if (currentPage > 0) {
-
         currentPage--;
-
         pages[currentPage].classList.remove("flipped");
-
         pages[currentPage].style.zIndex =
         pages.length - currentPage;
-
     }
 
     updateButtons();
-
 }
-
 
 // إغلاق الكتاب وإظهار الرسالة
 function closeBook() {
-
     document.getElementById("book").classList.add("closed");
-
     document.querySelector(".book-buttons").style.display = "none";
 
     setTimeout(() => {
-
         document.getElementById("finalMessage")
         .classList.add("show");
-
     }, 800);
-
 }
-
 
 // إعادة فتح الكتاب
 function reopenBook() {
-
     document.getElementById("finalMessage")
     .classList.remove("show");
 
@@ -599,25 +481,18 @@ function reopenBook() {
     .classList.remove("closed");
 
     document.querySelector(".book-buttons").style.display = "flex";
-
     currentPage = 0;
 
     pages.forEach((page, index) => {
-
         page.classList.remove("flipped");
-
         page.style.zIndex = pages.length - index;
-
     });
 
     updateButtons();
-
 }
-
 
 // تحديث الأزرار
 function updateButtons() {
-
     document.getElementById("prevButton").disabled =
     currentPage === 0;
 
@@ -625,49 +500,31 @@ function updateButtons() {
     currentPage === pages.length - 1
     ? "إغلاق الكتاب ❤️"
     : "الصفحة التالية ❯";
-
 }
 
 updateButtons();
 
-
-
-
 /* الرجوع للصفحة السابقة */
-
 function prevPage() {
-
     if (currentPage > 0) {
-
         currentPage--;
-
         pages[currentPage].classList.remove("flipped");
-
         pages[currentPage].style.zIndex = pages.length - currentPage;
-
     }
 
     updateButtons();
-
 }
 
-
 /* تحديث الأزرار */
-
 function updateButtons() {
-
     document.getElementById("prevButton").disabled =
     currentPage === 0;
 
     document.getElementById("nextButton").disabled =
     currentPage === pages.length;
-
 }
 
-
 updateButtons();
-
 </script>
-
 </body>
 </html>
